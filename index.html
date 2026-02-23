@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary Calc Flex</title>
+  <style>
+    :root { font-family: Arial, sans-serif; }
+    body { margin: 0; padding: 24px; background: #f5f7fb; color: #1f2937; }
+    .container { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+    h1 { margin-top: 0; }
+    .toolbar { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; margin-bottom: 16px; }
+    label { font-weight: 600; display: block; margin-bottom: 6px; }
+    input, select, button { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { cursor: pointer; background: #2563eb; color: #fff; border: none; font-weight: 700; }
+    button.secondary { background: #475569; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px; vertical-align: top; }
+    th { background: #f8fafc; text-align: left; }
+    .money { text-align: right; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .hint { color: #475569; font-size: 13px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Расчет зарплаты сотрудников (KZT)</h1>
+
+    <div class="toolbar">
+      <div>
+        <label for="companyRegime">Налоговый режим компании</label>
+        <select id="companyRegime">
+          <option value="ОСН">ОСН</option>
+          <option value="СНР">СНР</option>
+        </select>
+      </div>
+      <div>
+        <label for="documentDate">Дата документа</label>
+        <input id="documentDate" type="date" />
+      </div>
+      <div>
+        <label for="xmlInput">XML настройки</label>
+        <input id="xmlInput" type="file" accept=".xml,text/xml" />
+      </div>
+      <div>
+        <button id="addEmployee" type="button" class="secondary">Добавить сотрудника</button>
+      </div>
+      <div>
+        <button id="calculateAll" type="button">Рассчитать</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / ФИО</th>
+            <th>Тип</th>
+            <th>Особенности</th>
+            <th>Налоговый режим сотрудника</th>
+            <th>Начисления</th>
+            <th>Удержания</th>
+            <th>Чистая зарплата</th>
+          </tr>
+        </thead>
+        <tbody id="employeeBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Округление выполняется до тыйын (2 знака) после каждого удержания и в конце. Все суммы в выводе — KZT.</p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

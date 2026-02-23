@@ -1,0 +1,34 @@
+<SalaryCalculation year="2026">
+  <TaxSettings>
+    <MZP value="85000"/>
+    <IPNRate value="0.10"/>
+    <OPV capMZP="50"/>
+    <OSMS capMZP="10" rate="0.02"/>
+  </TaxSettings>
+
+  <CurrencyRates>
+    <Rate date="2026-01-01" unit="KZT" value="1"/>
+    <Rate date="2026-01-01" unit="USD" value="525"/>
+    <Rate date="2026-01-01" unit="EUR" value="570"/>
+  </CurrencyRates>
+
+  <Accruals>
+    <BaseAccrual name="Оклад" value="400000" unit="KZT" comment="Трудовой кодекс РК, Ст.74"/>
+    <DerivedAccrual name="KPI" value="40000" unit="KZT"/>
+    <Allowances name="Надбавка за стаж" value="15000" unit="KZT"/>
+    <Compensation name="Отпускные" value="30000" unit="KZT"/>
+    <DerivedAccrual name="Бонус FX" value="200" unit="USD"/>
+  </Accruals>
+
+  <Deductions>
+    <Deduction name="OPV" type="OPV" percent="0.10" applyTo="Штат" comment="Налоговый кодекс РК, Ст.468, п.2"/>
+    <Deduction name="OSMS" type="OSMS" applyTo="Штат,ГПХ" comment="Закон об ОСМС"/>
+    <Deduction name="IPN" type="IPN" progressive="true" comment="Налоговый кодекс РК, Ст.174"/>
+  </Deductions>
+
+  <Employees>
+    <Employee id="E1" fullName="Айжан Нурлыбек" type="Штат" pensioner="false" disabled="false" taxRegime="ОСН"/>
+    <Employee id="E2" fullName="Сергей Оспанов" type="Штат" pensioner="true" disabled="false" taxRegime="ОСН"/>
+    <Employee id="E3" fullName="Мадина Кайрат" type="ГПХ" disabled="true" pensioner="false" taxRegime="СНР"/>
+  </Employees>
+</SalaryCalculation>
